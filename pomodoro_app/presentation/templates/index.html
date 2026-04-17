@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="{{ url_for('presentation.static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <main class="app-frame">
+      <section class="timer-card" aria-label="ポモドーロタイマー">
+        <header class="card-header">
+          <h1 class="title">Pomodoro Timer</h1>
+          <div class="window-actions" aria-hidden="true">
+            <span class="action">-</span>
+            <span class="action">□</span>
+            <span class="action">×</span>
+          </div>
+        </header>
+
+        <p class="mode-label">作業中</p>
+
+        <div class="progress-wrap" role="img" aria-label="残り時間 25分00秒">
+          <svg class="progress-ring" viewBox="0 0 220 220">
+            <circle class="ring-bg" cx="110" cy="110" r="80"></circle>
+            <circle
+              class="ring-fg"
+              cx="110"
+              cy="110"
+              r="80"
+              stroke-dasharray="503"
+              stroke-dashoffset="146"
+            ></circle>
+          </svg>
+          <div class="time-display" aria-live="polite">25:00</div>
+        </div>
+
+        <div class="actions" aria-label="タイマー操作">
+          <button type="button" class="btn btn-primary">開始</button>
+          <button type="button" class="btn btn-outline">リセット</button>
+        </div>
+
+        <section class="stats-card" aria-label="今日の進捗">
+          <h2 class="stats-title">今日の進捗</h2>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value">4</div>
+              <div class="stat-label">完了</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">1時間40分</div>
+              <div class="stat-label">集中時間</div>
+            </div>
+          </div>
+        </section>
+      </section>
+      <div id="app-root" class="sr-only"></div>
+    </main>
+    <script src="{{ url_for('presentation.static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('presentation.static', filename='js/timer.js') }}"></script>
+  </body>
+</html>
